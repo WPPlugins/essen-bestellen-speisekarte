@@ -1,0 +1,65 @@
+/* Takes fonts and text colour from the theme. Only spacing, lines and the accent colour are set here. */
+.ebsk { --ebsk-accent: #ce3922; --ebsk-line: color-mix(in srgb, currentColor 16%, transparent); --ebsk-soft: color-mix(in srgb, currentColor 6%, transparent); --ebsk-muted: color-mix(in srgb, currentColor 68%, transparent); }
+.ebsk *, .ebsk *::before, .ebsk *::after { box-sizing: border-box; }
+.ebsk [hidden] { display: none !important; }
+
+.ebsk-filter, .ebsk-nav { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+.ebsk-chip { font: inherit; font-size: .9em; line-height: 1.2; min-height: max(2.5rem, 44px); padding: .45rem .95rem; border: 1px solid var(--ebsk-line); border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
+.ebsk-chip.is-active { background: var(--ebsk-accent); border-color: var(--ebsk-accent); color: #fff; }
+.ebsk-nav a { display: inline-flex; align-items: center; min-height: max(2.5rem, 44px); padding: .3rem .1rem; margin-right: .8rem; font-weight: 600; }
+
+.ebsk-cat { margin: 0 0 2rem; scroll-margin-top: 5rem; }
+.ebsk-cat-name { margin: 0 0 .3rem; }
+.ebsk .ebsk-cat-times { margin: 0 0 .5rem; font-size: .9em; color: var(--ebsk-muted); }
+.ebsk-cat-times.is-off::after { content: " ·"; }
+/* Doubled class: themes often style lists and paragraphs inside the content with more weight than one class. */
+.ebsk .ebsk-dishes, .ebsk .ebsk-variants, .ebsk .ebsk-reviews-list { list-style: none; margin: 0; padding: 0; }
+.ebsk .ebsk-dish { display: flex; gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--ebsk-line); margin: 0; }
+.ebsk-dish-image { flex: 0 0 5.5rem; margin: 0; }
+.ebsk-dish-image img { display: block; width: 5.5rem; height: 5.5rem; object-fit: cover; border-radius: .6rem; }
+.ebsk-dish-image figcaption { font-size: .68em; color: var(--ebsk-muted); text-align: center; margin-top: .15rem; }
+.ebsk-dish-body { flex: 1 1 auto; min-width: 0; }
+.ebsk-dish-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .5rem; }
+.ebsk-dish-name { font-weight: 700; overflow-wrap: anywhere; }
+.ebsk-dish-price { margin-left: auto; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ebsk .ebsk-dish-desc { margin: .2rem 0 0; color: var(--ebsk-muted); }
+.ebsk .ebsk-variants { margin-top: .35rem; }
+.ebsk .ebsk-variants li { display: flex; gap: .75rem; padding: .12rem 0; margin: 0; }
+.ebsk .ebsk-choices { margin: .35rem 0 0; font-size: .9em; }
+.ebsk .ebsk-choices summary { cursor: pointer; color: var(--ebsk-muted); padding: .2rem 0; }
+.ebsk .ebsk-choice { margin: .3rem 0 0; }
+.ebsk .ebsk-choice-rule, .ebsk .ebsk-choice-price { color: var(--ebsk-muted); white-space: nowrap; }
+.ebsk .ebsk-dish-allergens { margin: .35rem 0 0; font-size: .82em; color: var(--ebsk-muted); }
+.ebsk-dish.is-soldout .ebsk-dish-name, .ebsk-dish.is-soldout .ebsk-dish-price, .ebsk-dish.is-soldout .ebsk-dish-desc { opacity: .55; }
+
+.ebsk-label { display: inline-block; font-size: .72em; font-weight: 600; line-height: 1.5; padding: 0 .5em; border-radius: 999px; background: var(--ebsk-soft); border: 1px solid var(--ebsk-line); white-space: nowrap; }
+.ebsk-label-vegan, .ebsk-label-vegetarisch { background: #e7f4e4; border-color: #b9dcb1; color: #1f5a17; }
+.ebsk-label-scharf { background: #fde8e4; border-color: #f3b9ae; color: #96210f; }
+.ebsk-label-soldout { background: #3a3a3a; border-color: #3a3a3a; color: #fff; }
+
+.ebsk-button { display: inline-flex; align-items: center; justify-content: center; min-height: max(3rem, 48px); padding: .7rem 1.5rem; border-radius: 999px; background: var(--ebsk-accent); color: #fff !important; font-weight: 700; text-decoration: none !important; line-height: 1.2; }
+.ebsk-button:hover, .ebsk-button:focus-visible { filter: brightness(.92); }
+.ebsk .ebsk-menu-order { margin: 1.5rem 0 0; }
+.ebsk-floating { position: fixed; z-index: 9990; right: 1rem; bottom: 1rem; }
+.ebsk-floating .ebsk-button { box-shadow: 0 6px 22px rgba(0, 0, 0, .28); }
+@media (max-width: 600px) { .ebsk-floating { left: 1rem; } .ebsk-floating .ebsk-button { width: 100%; } }
+@media print { .ebsk-floating, .ebsk-filter, .ebsk-nav, .ebsk-menu-order { display: none !important; } }
+
+.ebsk .ebsk-status { font-weight: 700; margin: 0 0 .6rem; }
+.ebsk-status::before { content: ""; display: inline-block; width: .65em; height: .65em; border-radius: 50%; margin-right: .45em; background: #b3261e; }
+.ebsk-status.is-open::before { background: #2e7d32; }
+.ebsk .ebsk-hours-table { border-collapse: collapse; width: auto; margin: 0 0 .8rem; border: 0; }
+.ebsk-hours-table th, .ebsk-hours-table td { text-align: left; padding: .22rem 1.4rem .22rem 0; border: 0; font-weight: 400; vertical-align: top; background: none; }
+.ebsk-hours-table tr.is-today th, .ebsk-hours-table tr.is-today td { font-weight: 700; }
+.ebsk .ebsk-special-title { font-weight: 700; margin: .8rem 0 .2rem; }
+.ebsk .ebsk-holiday { margin: 0 0 .6rem; }
+
+.ebsk-stars { color: #e0a100; letter-spacing: .05em; white-space: nowrap; }
+.ebsk .ebsk-reviews-sum { font-weight: 700; margin: 0 0 .7rem; }
+.ebsk .ebsk-reviews-list li { padding: .7rem 0; border-top: 1px solid var(--ebsk-line); margin: 0; }
+.ebsk .ebsk-reviews-list p { margin: .25rem 0 0; }
+.ebsk-review-name { font-weight: 600; }
+
+.ebsk-hint { padding: .7rem 1rem; border: 1px dashed #b98900; background: #fff8e1; color: #5b4300; border-radius: .4rem; font-size: .92em; }
+/* Room below the page so the floating button never covers the last line. */
+@media (max-width: 600px) { body:has(.ebsk-floating) { padding-bottom: 5rem; } }
